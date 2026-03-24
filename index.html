@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vijayalakshmi R | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <style>
+        :root {
+            --primary: #00d4ff; --secondary: #0ff; --dark: #0a0e27; --card: rgba(15, 20, 40, 0.8);
+            --text: #ffffff; --gray: #a0a0a0; --transition: all 0.3s ease;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--dark); color: var(--text); overflow-x: hidden; }
+        .preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #050a1a; display: flex; align-items: center; justify-content: center; z-index: 9999; transition: 0.5s; }
+        .preloader.hide { opacity: 0; visibility: hidden; }
+        .spinner { width: 50px; height: 50px; border: 3px solid rgba(0,212,255,0.1); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .navbar { background: rgba(5, 10, 26, 0.8); backdrop-filter: blur(10px); padding: 1rem 0; position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(0,212,255,0.1); }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); text-decoration: none; }
+        .hero { min-height: 90vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
+        .hero-title { font-size: 3.5rem; margin-bottom: 1rem; background: linear-gradient(to right, #00d4ff, #0ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .card { background: var(--card); border: 1px solid rgba(0,212,255,0.1); border-radius: 15px; padding: 2rem; transition: var(--transition); cursor: pointer; }
+        .card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 10px 30px rgba(0,212,255,0.2); }
+        .chatbot-section { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
+        .chatbot-toggle { width: 60px; height: 60px; border-radius: 50%; background: var(--primary); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; box-shadow: 0 5px 15px rgba(0,212,255,0.4); }
+        .chatbot-container { display: none; flex-direction: column; width: 320px; height: 450px; background: #050a1a; border: 1px solid var(--primary); border-radius: 15px; position: absolute; bottom: 80px; right: 0; overflow: hidden; }
+        .chatbot-header { background: var(--primary); color: #000; padding: 1rem; font-weight: bold; display: flex; justify-content: space-between; }
+        .chatbot-messages { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; }
+        .chatbot-input { display: flex; padding: 10px; border-top: 1px solid rgba(0,212,255,0.1); }
+        .chatbot-input input { flex: 1; background: transparent; border: none; color: white; outline: none; padding: 5px; }
+        .level-bar { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; margin-top: 10px; overflow: hidden; }
+        .level-fill { height: 100%; background: var(--primary); transition: 1.5s; }
+        @media (max-width: 768px) { .hero-title { font-size: 2.5rem; } .chatbot-container { width: 280px; } }
+    </style>
+</head>
+<body>
+    <div class="preloader" id="preloader"><div class="spinner"></div></div>
+    <nav class="navbar"><div class="nav-container"><a href="#" class="nav-logo">Vijayalakshmi R</a></div></nav>
+
+    <section class="hero" data-aos="fade-up">
+        <div>
+            <div style="width:150px; height:150px; border:3px solid var(--primary); border-radius:50%; margin: 0 auto 2rem; box-shadow: 0 0 20px var(--primary);"></div>
+            <h1 class="hero-title">Hi, I'm Vijayalakshmi R</h1>
+            <p style="font-size:1.2rem; color:var(--secondary);">2nd Year Mechanical Engineering Student</p>
+            <p style="color:var(--gray); margin-top:1rem;">Arjun College of Technology, Coimbatore</p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 style="text-align:center; color:var(--primary); margin-bottom:2rem;">My Skills</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Mechanical Core</h3>
+                <p>CAD Modelling</p><div class="level-bar"><div class="level-fill" style="width: 90%"></div></div>
+                <p style="margin-top:10px;">Welding Technology</p><div class="level-bar"><div class="level-fill" style="width: 85%"></div></div>
+            </div>
+            <div class="card">
+                <h3>Software & AI</h3>
+                <p>Java Programming</p><div class="level-bar"><div class="level-fill" style="width: 85%"></div></div>
+                <p style="margin-top:10px;">AI Concepts</p><div class="level-bar"><div class="level-fill" style="width: 80%"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certificates">
+        <h2 style="text-align:center; color:var(--primary); margin-bottom:2rem;">Awards & Certificates</h2>
+        <div class="grid">
+            <div class="card"><h4>NGI Regional Hackathon</h4><p>06.02.2026</p></div>
+            <div class="card"><h4>EGSOW 2K26 Tech Fest</h4><p>13.02.2026</p></div>
+            <div class="card"><h4>Youth Talk Pre-Finals</h4><p>23.09.2025</p></div>
+            <div class="card"><h4>ACET Techfest Winner</h4><p>24.03.2025</p></div>
+            <div class="card"><h4>Jfinagles Symposium (Merit)</h4><p>21.03.2025</p></div>
+            <div class="card"><h4>MXCEL-2K24 Symposium</h4><p>09.10.2024</p></div>
+        </div>
+    </section>
+        <footer style="text-align:center; padding:3rem; border-top:1px solid rgba(0,212,255,0.1); color:var(--gray);">
+        <p>&copy; 2026 Vijayalakshmi R | Coimbatore</p>
+    </footer>
+
+    <div class="chatbot-section">
+        <div class="chatbot-container" id="chatbotContainer">
+            <div class="chatbot-header">Assistant Jarvis <span id="closeChatbot" style="cursor:pointer;">&times;</span></div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div style="background:rgba(0,212,255,0.1); padding:10px; border-radius:10px;">Hi! I'm Jarvis. Ask me about Vijayalakshmi's skills or awards!</div>
+            </div>
+            <div class="chatbot-input"><input type="text" id="chatbotInput" placeholder="Type 'skills' or 'awards'..."><button id="sendMessage" style="background:var(--primary); border:none; padding:5px 10px; border-radius:5px; margin-left:5px;">Send</button></div>
+        </div>
+        <button class="chatbot-toggle" id="chatbotToggle"><i class="fas fa-robot"></i></button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        // Fix Preloader
+        window.addEventListener('load', () => { 
+            setTimeout(() => { document.getElementById('preloader').classList.add('hide'); }, 1000);
+        });
+
+        AOS.init({ duration: 800 });
+
+        // Smart Chatbot Logic
+        const chatToggle = document.getElementById('chatbotToggle');
+        const chatContainer = document.getElementById('chatbotContainer');
+        const chatInput = document.getElementById('chatbotInput');
+        const chatMessages = document.getElementById('chatbotMessages');
+
+        chatToggle.onclick = () => { chatContainer.style.display = 'flex'; };
+        document.getElementById('closeChatbot').onclick = () => { chatContainer.style.display = 'none'; };
+
+        document.getElementById('sendMessage').onclick = () => {
+            let input = chatInput.value.toLowerCase();
+            if(!input) return;
+            
+            chatMessages.innerHTML += `<div style="text-align:right; color:var(--primary); margin-top:5px;">${chatInput.value}</div>`;
+            chatInput.value = '';
+
+            let response = "I'm not sure, but Vijayalakshmi is a great Mechanical Engineer! Ask about her skills or awards.";
+            
+            if(input.includes("skills")) {
+                response = "She is skilled in CAD Modelling, Welding Technology, Java Programming, and AI/ML concepts!";
+            } else if(input.includes("awards") || input.includes("certificates")) {
+                response = "She won the NGI Regional Hackathon (2026), ACET Techfest (2025), and was a Youth Talk Pre-Finalist!";
+            } else if(input.includes("hello") || input.includes("hi")) {
+                response = "Hello! I am Jarvis. How can I help you explore Vijayalakshmi's portfolio?";
+            }
+
+            setTimeout(() => {
+                chatMessages.innerHTML += `<div style="background:rgba(255,255,255,0.05); padding:10px; border-radius:10px; margin-top:5px;">${response}</div>`;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 500);
+        };
+    </script>
+</body>
+</html>
