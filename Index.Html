@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional Portfolio - Vijayalakshmi R">
+    <title>Vijayalakshmi R | Mechanical Engineer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <style>
+        :root {
+            --primary-color: #00d4ff; --secondary-color: #0ff; --accent-color: #ff006e;
+            --dark-bg: #0a0e27; --darker-bg: #050a1a; --card-bg: rgba(15, 20, 40, 0.8);
+            --text-primary: #ffffff; --text-secondary: #a0a0a0; --border-color: rgba(0, 212, 255, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%); color: var(--text-primary); overflow-x: hidden; position: relative; }
+        body::before { content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 50%); pointer-events: none; z-index: -1; }
+        
+        .preloader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--darker-bg); display: flex; align-items: center; justify-content: center; z-index: 9999; transition: 0.5s; }
+        .preloader.hide { opacity: 0 !important; visibility: hidden !important; display: none !important; }
+        .spinner { width: 60px; height: 60px; border: 4px solid var(--border-color); border-top-color: var(--primary-color); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .navbar { background: rgba(5, 10, 26, 0.8); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color); padding: 1.5rem 0; position: sticky; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo a { font-size: 1.8rem; font-weight: bold; color: var(--primary-color); text-decoration: none; }
+        .nav-menu { display: flex; list-style: none; gap: 2rem; }
+        .nav-link { text-decoration: none; color: var(--text-secondary); transition: var(--transition); }
+        .nav-link:hover, .nav-link.active { color: var(--primary-color); }
+
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 4rem 2rem; position: relative; overflow: hidden; }
+        .particle { position: absolute; width: 4px; height: 4px; background: var(--primary-color); border-radius: 50%; opacity: 0.5; }
+        .hero-title { font-size: 3.5rem; font-weight: bold; margin-bottom: 1rem; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .cursor { display: inline-block; width: 2px; height: 3rem; background: var(--primary-color); margin-left: 5px; animation: blink 1s infinite; }
+        @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+        .section-title { font-size: 2.5rem; text-align: center; margin-bottom: 3rem; color: var(--primary-color); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 2rem; transition: 0.3s; }
+        .card:hover { border-color: var(--primary-color); transform: translateY(-10px); box-shadow: 0 20px 60px rgba(0, 212, 255, 0.15); }
+
+        .chatbot-section { position: fixed; bottom: 2rem; right: 2rem; z-index: 1000; }
+        .chatbot-toggle { width: 60px; height: 60px; border-radius: 50%; background: var(--primary-color); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+        .chatbot-container { display: none; flex-direction: column; width: 350px; height: 450px; background: var(--darker-bg); border: 1px solid var(--primary-color); border-radius: 15px; position: absolute; bottom: 80px; right: 0; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .chatbot-header { background: var(--primary-color); color: #000; padding: 1rem; font-weight: bold; display: flex; justify-content: space-between; }
+        .chatbot-messages { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 0.95rem; }
+        .chatbot-input { display: flex; padding: 1rem; border-top: 1px solid var(--border-color); }
+        .chatbot-input input { flex: 1; background: transparent; border: none; color: white; outline: none; }
+    </style>
+</head>
+<body>
+    <div id="scroll-progress" style="position:fixed; top:0; left:0; height:4px; background:var(--primary-color); z-index:1001;"></div>
+    <div class="preloader" id="preloader"><div class="spinner"></div></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="#home">Vijayalakshmi R</a></div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#goals" class="nav-link">Goals</a></li>
+                <li><a href="#certificates" class="nav-link">Certificates</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div class="hero">
+            <div id="particles" style="position:absolute; width:100%; height:100%; top:0; left:0;"></div>
+            <div class="hero-content" data-aos="fade-up">
+                <div style="width:200px; height:200px; border:2px solid var(--primary-color); border-radius:50%; margin:0 auto 3rem; box-shadow: 0 0 30px var(--primary-color);"></div>
+                <h1 class="hero-title"><span id="typingText"></span><span class="cursor"></span></h1>
+                <p style="font-size: 1.5rem; color: var(--secondary-color);">2nd Year Mechanical Engineering Student</p>
+                <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+                    <a href="#contact" style="background:var(--primary-color); color:black; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:bold;">Get In Touch</a>
+                    <a href="https://www.linkedin.com/in/vijayalakshmi-ramar-541b03326" target="_blank" style="border:2px solid var(--primary-color); color:var(--primary-color); padding:10px 22px; border-radius:8px; text-decoration:none;">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="goals">
+        <h2 class="section-title">My Goals</h2>
+        <div class="grid">
+            <div class="card" data-aos="flip-left"><h3><i class="fas fa-rocket"></i> Short-Term</h3><p>Excel in Mechanical Engineering, master CAD tools, and participate in technical symposiums.</p></div>
+            <div class="card" data-aos="flip-right"><h3><i class="fas fa-star"></i> Long-Term</h3><p>Become a versatile engineer merging mechanical principles with AI technology.</p></div>
+        </div>
+    </section>
+
+    <section id="certificates">
+        <h2 class="section-title">Certificates & Achievements</h2>
+        <div class="grid">
+            <div class="card" data-aos="zoom-in"><h3>NGI Regional Hackathon</h3><p>Nehru Group | 06.02.2026</p></div>
+            <div class="card" data-aos="zoom-in"><h3>EGSOW 2K26 Tech Fest</h3><p>Karpagam Academy | 13.02.2026</p></div>
+            <div class="card" data-aos="zoom-in"><h3>Youth Talk Pre-Finals</h3><p>ICT Academy | 23.09.2025</p></div>
+            <div class="card" data-aos="zoom-in"><h3>MXCEL-2K24 Symposium</h3><p>Kongu Engineering | 09.10.2024</p></div>
+            <div class="card" data-aos="zoom-in"><h3>KiTE Odyssey Winner</h3><p>KGISL Institute | 12.03.2025</p></div>
+            <div class="card" data-aos="zoom-in"><h3>ACET Techfest Winner</h3><p>Akshaya College | 24.03.2025</p></div>
+        </div>
+    </section>
+
+    <section id="hobbies">
+        <h2 class="section-title">Beyond Engineering</h2>
+        <div class="grid">
+            <div class="card" data-aos="fade-up"><h3>Book Reading</h3></div>
+            <div class="card" data-aos="fade-up" data-aos-delay="100"><h3>Outdoor Games</h3></div>
+            <div class="card" data-aos="fade-up" data-aos-delay="200"><h3>Socializing</h3></div>
+        </div>
+    </section>
+        <section id="contact" style="padding-bottom: 5rem;">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="container grid">
+            <div class="card" data-aos="fade-right">
+                <p><i class="fas fa-envelope"></i> rvijayalakshmia@gmail.com</p>
+                <p style="margin-top:1rem;"><i class="fas fa-phone"></i> +91 8072863606</p>
+                <p style="margin-top:1rem;"><i class="fas fa-map-marker-alt"></i> Coimbatore, Tamil Nadu</p>
+            </div>
+            <form id="contactForm" style="display:grid; gap:1rem;">
+                <input type="text" placeholder="Name" required style="padding:1rem; background:rgba(255,255,255,0.05); border:1px solid var(--border-color); color:white; border-radius:8px;">
+                <textarea placeholder="Message" rows="4" style="padding:1rem; background:rgba(255,255,255,0.05); border:1px solid var(--border-color); color:white; border-radius:8px;"></textarea>
+                <button type="submit" style="background:var(--primary-color); padding:1rem; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer style="text-align:center; padding:3rem; border-top:1px solid var(--border-color);">
+        <p>&copy; 2026 Vijayalakshmi R. Built with <i class="fas fa-heart" style="color:#ff006e;"></i></p>
+    </footer>
+
+    <div class="chatbot-section">
+        <div class="chatbot-container" id="chatbotContainer">
+            <div class="chatbot-header">Assistant Jarvis <span id="closeChat" style="cursor:pointer;">&times;</span></div>
+            <div class="chatbot-messages" id="chatMsg"></div>
+            <div class="chatbot-input"><input type="text" id="chatIn" placeholder="Ask Jarvis..."><button id="sendChat" style="background:var(--primary-color); border:none; padding:5px 10px; border-radius:5px; margin-left:5px;">Send</button></div>
+        </div>
+        <button class="chatbot-toggle" id="chatToggle"><i class="fas fa-robot"></i></button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        function hideLoader() { const l = document.getElementById('preloader'); if(l) l.classList.add('hide'); }
+        window.addEventListener('load', hideLoader);
+        setTimeout(hideLoader, 3000); 
+
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({ duration: 800, once: true });
+            typeWriter('typingText', "Hi, I'm Vijayalakshmi R", 80);
+            createParticles();
+        });
+
+        function typeWriter(id, text, speed) {
+            const el = document.getElementById(id); let i = 0; el.textContent = '';
+            function type() { if(i < text.length) { el.textContent += text.charAt(i); i++; setTimeout(type, speed); } }
+            type();
+        }
+
+        function createParticles() {
+            const c = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div'); p.className = 'particle';
+                p.style.cssText = `left:${Math.random()*100}%; top:${Math.random()*100}%; animation: float ${Math.random()*3+2}s infinite;`;
+                c.appendChild(p);
+            }
+        }
+
+        const toggle = document.getElementById('chatToggle');
+        const win = document.getElementById('chatbotContainer');
+        const chatInput = document.getElementById('chatIn');
+        const chatMsg = document.getElementById('chatMsg');
+
+        toggle.onclick = () => { win.style.display = 'flex'; };
+        document.getElementById('closeChat').onclick = () => { win.style.display = 'none'; };
+
+        document.getElementById('sendChat').onclick = () => {
+            let val = chatInput.value.toLowerCase(); if(!val) return;
+            chatMsg.innerHTML += `<div style="text-align:right; color:var(--primary-color);">${chatInput.value}</div>`;
+            chatInput.value = '';
+            let reply = "I can tell you about Vijayalakshmi's 15+ certificates, her CAD skills, or her hobbies!";
+            if(val.includes("hobbies")) reply = "She loves reading, playing outdoor games, and socializing!";
+            if(val.includes("awards") || val.includes("certificates")) reply = "She has 15+ certificates including NGI Hackathon and EGSOW 2K26!";
+            
+            setTimeout(() => {
+                chatMsg.innerHTML += `<div style="background:rgba(255,255,255,0.05); padding:10px; border-radius:10px;">${reply}</div>`;
+                chatMsg.scrollTop = chatMsg.scrollHeight;
+            }, 500);
+        };
+    </script>
+</body>
+</html>
